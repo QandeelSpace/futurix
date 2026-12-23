@@ -12,7 +12,7 @@ export function useIsLight() {
     if (typeof window === "undefined") return;
 
     // Set initial state
-    setIsLight(document.documentElement.classList.contains("light"));
+    const initial = window.setTimeout(() => setIsLight(document.documentElement.classList.contains("light")), 0);
 
     const observer = new MutationObserver(() => {
       setIsLight(document.documentElement.classList.contains("light"));
@@ -23,7 +23,7 @@ export function useIsLight() {
       attributeFilter: ["class"],
     });
 
-    return () => observer.disconnect();
+    return () => { window.clearTimeout(initial); observer.disconnect(); };
   }, []);
 
   return isLight;

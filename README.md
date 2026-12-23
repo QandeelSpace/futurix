@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Futurix Group website
 
-## Getting Started
+Next.js 16 implementation of the approved D/F corporate technology direction. The site includes 13 service detail pages, a bilingual capability matrix, technical teams, technology expertise, partnership models and a scoped inquiry flow.
 
-First, run the development server:
+## Local development
 
-```bash
+```powershell
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. Run `npm run lint` and `npm run build` before review.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content and release control
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`src/lib/capabilities.ts` is the structured content source for all service domains, roles, engagement models and candidate technologies. Claims remain conditional until the business approval checklist is complete. The default build sets `noindex`, blocks crawling in `robots.txt` and disables corporate document downloads.
 
-## Learn More
+Do not set `NEXT_PUBLIC_CONTENT_APPROVED=true` or stage the corporate PDFs until the content, delivery readiness, contact destination and legal text have been approved. The PDF and PowerPoint generation source is in `scripts/`. Approved PDFs can be staged with `scripts/stage-approved-documents.ps1 -BusinessApproved` after sign-off.
 
-To learn more about Next.js, take a look at the following resources:
+The contact route uses Resend when configured. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` as deployment secrets; do not commit `.env` files. An authorized end-to-end delivery test and distributed rate limiting are still release requirements.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `docs/redesign/IMPLEMENTATION_STATUS.md` for implementation details, QA results and remaining blockers.

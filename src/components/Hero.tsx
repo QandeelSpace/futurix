@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 
 const ThreeCanvas = dynamic(() => import("./ThreeCanvas"), { ssr: false });
 
@@ -70,19 +71,19 @@ export default function Hero() {
           custom={4} variants={fadeUp} initial="hidden" animate="visible"
           className="flex flex-col sm:flex-row items-center gap-4 mt-2"
         >
-          <a
+          <Link
             href="/#services"
             className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-[13px] font-semibold uppercase tracking-wider text-white bg-teal-500 hover:bg-teal-400 hover:shadow-[0_0_28px_rgba(20,184,166,0.35)] transition-all duration-250"
           >
             Explore Our Work
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-          <a
+          </Link>
+          <Link
             href="/#contact"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-[13px] font-semibold uppercase tracking-wider text-slate-300 hover:text-white bg-white/5 border border-white/8 hover:bg-white/10 transition-all duration-250"
           >
             Get in Touch
-          </a>
+          </Link>
         </motion.div>
       </div>
 
