@@ -82,7 +82,7 @@ export default function Partners() {
             <div>
               <h3 className="text-lg font-bold text-white mb-1">Interested in partnering with FUTURIX?</h3>
               <p className="text-sm text-slate-400 font-light">
-                We are open to exploring partnerships with aligned organisations. Reach out and let's see if there's a fit.
+                We are open to exploring partnerships with aligned organisations. Reach out and let&apos;s see if there&apos;s a fit.
               </p>
             </div>
           </div>

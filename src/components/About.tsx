@@ -66,7 +66,7 @@ export default function About() {
           >
             <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-teal-500 mb-4">Vision</p>
             <p className="text-xl md:text-2xl font-semibold text-white leading-snug">
-              To build one of the region's leading innovation companies — combining technology, consulting, education, AI, and digital transformation under one ecosystem.
+              To build one of the region&apos;s leading innovation companies — combining technology, consulting, education, AI, and digital transformation under one ecosystem.
             </p>
           </motion.div>
 
@@ -118,7 +118,7 @@ export default function About() {
               A future-focused innovation ecosystem.
             </p>
             <p className="text-sm text-slate-300 leading-relaxed font-light">
-              One brand. One ecosystem. Unlimited potential. FUTURIX combines technology, consulting, education, artificial intelligence, and digital transformation to help individuals and organisations build what's next.
+              One brand. One ecosystem. Unlimited potential. FUTURIX combines technology, consulting, education, artificial intelligence, and digital transformation to help individuals and organisations build what&apos;s next.
             </p>
             <div className="mt-8 pt-6 border-t border-white/5">
               <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-slate-500">

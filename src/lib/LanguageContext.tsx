@@ -11,16 +11,16 @@ interface LangCtx {
 }
 
 const LanguageContext = createContext<LangCtx>({
-  lang: "ar",
+  lang: "en",
   setLang: () => {},
-  dir: "rtl",
-  isAr: true,
+  dir: "ltr",
+  isAr: false,
 });
 
 const getInitialLang = (): Lang => {
-  if (typeof window === "undefined") return "ar";
+  if (typeof window === "undefined") return "en";
   const saved = localStorage.getItem("lang");
-  return saved === "en" || saved === "ar" ? saved : "ar";
+  return saved === "en" || saved === "ar" ? saved : "en";
 };
 
 const applyLang = (l: Lang) => {
@@ -30,7 +30,12 @@ const applyLang = (l: Lang) => {
 };
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(getInitialLang);
+  const [lang, setLangState] = useState<Lang>("en");
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setLangState(getInitialLang()), 0);
+    return () => window.clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     applyLang(lang);

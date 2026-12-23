@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
     localPatterns: [
       {
         pathname: "/**",
-        search: "?v=20260710",
       },
     ],
   },

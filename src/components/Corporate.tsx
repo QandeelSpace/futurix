@@ -109,7 +109,7 @@ export default function Corporate() {
         >
           <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-teal-500/30 to-transparent" />
           <p className="text-base text-slate-200 font-medium max-w-xl">
-            Not sure which service fits your situation? Let's have a conversation.
+            Not sure which service fits your situation? Let&apos;s have a conversation.
           </p>
           <a
             href="#contact"
